@@ -1,0 +1,15 @@
+{
+  "name": "JADE EXPANSE",
+  "seed": 246,
+  "tilt": -14,
+  "flattening": 0.53,
+  "star": {"name": "VERDANT", "size": 44, "color": "#dbe6aa"},
+  "generation": {
+    "planets": 6,
+    "ships": 2,
+    "belts": 0,
+    "clusters": 5,
+    "orbit_range": [115, 660],
+    "names": ["Sorrel", "Selva", "Beryl", "Ilex", "Jade", "Olive", "Laurel", "Greenfinch", "Tansy"]
+  }
+}

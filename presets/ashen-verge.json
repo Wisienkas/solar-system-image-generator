@@ -1,0 +1,15 @@
+{
+  "name": "ASHEN VERGE",
+  "seed": 137,
+  "tilt": 19,
+  "flattening": 0.43,
+  "star": {"name": "CALDER", "size": 40, "color": "#f4b77d"},
+  "generation": {
+    "planets": 5,
+    "ships": 1,
+    "belts": 2,
+    "clusters": 2,
+    "orbit_range": [120, 640],
+    "names": ["Flint", "Scoria", "Brim", "Hearth", "Cairn", "Ember", "Redoubt"]
+  }
+}

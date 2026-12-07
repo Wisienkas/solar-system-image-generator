@@ -1,0 +1,15 @@
+{
+  "name": "BLUE MERIDIAN",
+  "seed": 829,
+  "tilt": -21,
+  "flattening": 0.49,
+  "star": {"name": "ALCYONE", "size": 39, "color": "#b0d7f0"},
+  "generation": {
+    "planets": 7,
+    "ships": 1,
+    "belts": 1,
+    "clusters": 1,
+    "orbit_range": [105, 650],
+    "names": ["Serein", "Nerine", "Aster", "Shoal", "Halcyon", "Boreal", "Rill", "Cyrene", "Glasswing"]
+  }
+}

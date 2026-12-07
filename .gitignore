@@ -1,0 +1,13 @@
+# Python virtual environment and caches
+/.venv/
+__pycache__/
+*.py[cod]
+
+# Local Task overrides and state
+/.task/
+/Taskfile.yml
+/Taskfile.yaml
+
+# Generated images
+/out/
+/solar-system.png

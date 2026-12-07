@@ -1,0 +1,84 @@
+version: '3.44'
+
+vars:
+  SYSTEM_PYTHON: '{{if eq OS "windows"}}python{{else}}python3{{end}}'
+  VENV_PYTHON: '{{if eq OS "windows"}}.venv/Scripts/python.exe{{else}}.venv/bin/python{{end}}'
+
+tasks:
+  default:
+    cmds:
+      - task: help
+
+  help:
+    desc: Show preset tasks and seed override examples
+    silent: true
+    cmds:
+      - task --list
+      - |
+        printf '\n'
+        printf '%s\n' \
+          'Run task setup once to install Python dependencies.' \
+          'Render all presets with task all.' \
+          'Set a seed with task all SEED=1283 or task ashen-verge -- --seed 1283.' \
+          'Show renderer options with task ashen-verge -- --help.'
+
+  setup:
+    desc: Create .venv and install Python dependencies
+    cmds:
+      - '{{.SYSTEM_PYTHON | shellQuote}} -m venv .venv'
+      - '{{.VENV_PYTHON | shellQuote}} -m pip install -r requirements.txt'
+
+  all:
+    desc: Render all five presets into out/
+    aliases: [presets]
+    cmds:
+      - task: ashen-verge
+      - task: blue-meridian
+      - task: ghost-passage
+      - task: jade-expanse
+      - task: outer-silence
+
+  ashen-verge:
+    desc: Render Ashen Verge
+    cmds:
+      - task: render-preset
+        vars: {PRESET: ashen-verge}
+
+  blue-meridian:
+    desc: Render Blue Meridian
+    cmds:
+      - task: render-preset
+        vars: {PRESET: blue-meridian}
+
+  ghost-passage:
+    desc: Render Ghost Passage
+    cmds:
+      - task: render-preset
+        vars: {PRESET: ghost-passage}
+
+  jade-expanse:
+    desc: Render Jade Expanse
+    cmds:
+      - task: render-preset
+        vars: {PRESET: jade-expanse}
+
+  outer-silence:
+    desc: Render Outer Silence
+    cmds:
+      - task: render-preset
+        vars: {PRESET: outer-silence}
+
+  render-preset:
+    internal: true
+    preconditions:
+      - sh: 'test -f {{.VENV_PYTHON | shellQuote}}'
+        msg: Run `task setup` to create the Python environment.
+    cmds:
+      - mkdir -p out
+      - >-
+        {{.VENV_PYTHON | shellQuote}} solar_radar.py
+        --config {{printf "presets/%s.json" .PRESET | shellQuote}}
+        --width 1920 --height 1080
+        --output {{printf "out/%s.png" .PRESET | shellQuote}}
+        {{if .SEED}}{{printf "--seed=%v" .SEED | shellQuote}}{{end}}
+        {{range .CLI_ARGS_LIST}}{{. | shellQuote}} {{end}}

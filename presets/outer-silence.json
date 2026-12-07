@@ -1,0 +1,15 @@
+{
+  "name": "OUTER SILENCE",
+  "seed": 971,
+  "tilt": 26,
+  "flattening": 0.36,
+  "star": {"name": "SOLACE", "size": 30, "color": "#e0c3e9"},
+  "generation": {
+    "planets": 2,
+    "ships": 1,
+    "belts": 1,
+    "clusters": 1,
+    "orbit_range": [230, 680],
+    "names": ["Morrow", "Erebus", "Vespera", "Driftwood"]
+  }
+}

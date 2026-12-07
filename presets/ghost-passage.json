@@ -1,0 +1,15 @@
+{
+  "name": "GHOST PASSAGE",
+  "seed": 404,
+  "tilt": 12,
+  "flattening": 0.38,
+  "star": {"name": "LANTERN", "size": 28, "color": "#d8dbb5"},
+  "generation": {
+    "planets": 3,
+    "ships": 5,
+    "belts": 1,
+    "clusters": 2,
+    "orbit_range": [160, 670],
+    "names": ["Vigil", "Pale", "Echo", "Hush", "Revenant", "Wraith", "Greywake", "Last Light", "Peregrine"]
+  }
+}
